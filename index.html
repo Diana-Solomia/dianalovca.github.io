@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven PRO</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        📚 BookHaven
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Пошук книг..."
+            onkeyup="searchBooks()">
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span id="cartCount">0</span>
+    </button>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Відкрийте світ сучасної літератури
+        </h1>
+
+        <p>
+            Найкращі українські та світові книги.
+            Швидке замовлення, рекомендації та зручний кошик.
+        </p>
+
+        <button onclick="scrollToCatalog()">
+            Переглянути каталог
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<section id="catalog">
+
+    <h2 class="section-title">
+        📖 Каталог книг
+    </h2>
+
+    <div id="booksContainer" class="books-grid"></div>
+
+</section>
+
+<section class="delivery-section">
+
+    <h2>📦 Адреса доставки</h2>
+
+    <div class="delivery-form">
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Місто">
+
+        <input
+            type="text"
+            id="street"
+            placeholder="Вулиця">
+
+        <input
+            type="text"
+            id="house"
+            placeholder="Будинок">
+
+        <input
+            type="text"
+            id="apartment"
+            placeholder="Квартира">
+
+        <button onclick="saveAddress()">
+            Зберегти адресу
+        </button>
+
+    </div>
+
+</section>
+
+<div id="cart" class="cart">
+
+    <div class="cart-header">
+
+        <h3>🛒 Кошик</h3>
+
+        <button onclick="toggleCart()">
+            ✖
+        </button>
+
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+
+        <h4>
+            Разом:
+            <span id="totalPrice">0</span> грн
+        </h4>
+
+        <label>
+            Спосіб оплати
+        </label>
+
+        <select id="paymentMethod">
+
+            <option value="card">
+                💳 Банківська карта
+            </option>
+
+            <option value="cash">
+                💵 Накладений платіж
+            </option>
+
+            <option value="apple">
+                🍏 Apple Pay
+            </option>
+
+            <option value="google">
+                🤖 Google Pay
+            </option>
+
+        </select>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Оформити замовлення
+        </button>
+
+    </div>
+
+</div>
+
+<section class="contacts">
+
+    <h2>📞 Контакти</h2>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <h3>Телефон</h3>
+            <p>+380 99 123 45 67</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Email</h3>
+            <p>support@bookhaven.ua</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Графік роботи</h3>
+            <p>Пн-Нд 09:00–21:00</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="location">
+
+    <h2>📍 Наше розташування</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Lviv%20Ukraine&output=embed"
+        loading="lazy">
+    </iframe>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 BookHaven PRO
+    </p>
+
+</footer>
+<script src="script.js"></script>
+<div id="recommendedBooks" class="books-grid"></div>
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Пошук книг..."
+><img
+  src="${book.img}"
+  alt="${book.name}"
+  onerror="this.src='https://placehold.co/300x450?text=Book'"
+><img
+  src="${book.img}"
+  alt="${book.name}"
+  loading="lazy"
+  onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=450&fit=crop'"
+><div id="cart"></div><button onclick="toggleCart()">🛒 Кошик (<span id="cartCount">0</span>)</button><button onclick="toggleCart()">
+  🛒 Кошик (<span id="cartCount">0</span>)
+</button>
+
+<div id="cart">
+  <h2>Кошик</h2>
+
+  <div id="cartItems"></div>
+
+  <h3>Сума: <span id="totalPrice">0</span> грн</h3>
+
+  <button onclick="checkout()">Оплатити</button>
+
+
+
+</body>
+</html>
